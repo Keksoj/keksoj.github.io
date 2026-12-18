@@ -4,10 +4,10 @@ date: 2022-02-17T23:59:45+01:00
 draft: false
 ---
 
-Are you like me?  
-Do you hate WYSIWYG document editors like Word, Page, or LibreOffice Writer?  
-Are you more of a markdown person?  
-Do you like text-based projects?  
+Are you like me?
+Do you hate WYSIWYG document editors like Word, Page, or LibreOffice Writer?
+Are you more of a markdown person?
+Do you like text-based projects?
 Being a linux hardcore freak (or a wanabee linux hardcore freak), are you unafraid of the command line?
 
 Well I've got just the workflow for you :
@@ -16,16 +16,16 @@ Well I've got just the workflow for you :
 2. Generate a PDF with black magic
 3. Conquer the world
 
-Let's dive in this together, in a drunken and self-deprecating mindset, otherwise it won't be fun.
+Let's dive in this together, in a drunken and self-mocking mindset, otherwise it won't be fun.
 
 ## Install Pandoc
 
-[Pandoc](https://pandoc.org/) is a crazy swiss-army knife haskell-written library
-that converts any markup-formatted document into another markup-formatted document.
+[Pandoc](https://pandoc.org/) is a crazy swiss-army knife disguised as a haskell-written library.
+It converts any markup-formatted document into another markup-formatted document.
 Pandoc converts html into json, man pages into html, epubs into docx, csv into dokuwiki,
 aaaaannnd markdown into PDF !
 
-Install pandoc using your favorite package manager,
+Install pandoc using your favorite package manager:
 on [ubuntu or anything debian-based](https://zoomadmin.com/HowToInstall/UbuntuPackage/pandoc),
 on arch linux with the `pandoc` package,
 on [macOS](https://pandoc.org/installing.html#macos) if you're brave.
@@ -37,38 +37,39 @@ But that's just the easy part.
 
 Enter LaTeX, one of the oldest pieces of software still in use today.
 LaTeX started a bit like the GNU project.
-Some nitpicking bloke with too many free time on his hands and a lot of brain cells to burn
-decided that his book was not properly typeset.
+Some nitpicking dude with too much free time on his hands and a lot of brain cells to burn
+decided that his publisher did typeset his book properly.
 Yes, a guy actually complained about spacing between letters, margins around text,
-that kind of thing ordinary folks never worry about.
-So this [Donald](https://www.wikiwand.com/en/Donald_Knuth) (yes, that's his name, Donald Knuth)
+the kind of things that ordinary people never worry about.
+So this dude named [Donald](https://en.wikipedia.org/wiki/Donald_Knuth) (yes, that's his name, Donald Knuth)
 did what every (in)sane computer freak does:
-he went on to invent his own thing to solve his problem.
+he went on to invent his own solution.
 
 His typesetting system is called `TeX`, pronounced "tek", and went on to be wrapped and renamed
-and repackaged in an obscure way only encyclopedias and annoying know-it-alls understand.
-What we talk about now is `LaTeX`, but you have to pronounce it "latek" or you can't be part of the gang.
+and repackaged in ways only encyclopedias and annoying know-it-alls understand.
+What we talk about now is `LaTeX`,
+but you have to pronounce it "latek" or you can't be part of the gang.
 We're in the freak zone.
 
-LaTeX is the king of markup languages,
-theoretically it is even turing-compatible, with `if` statements and whatnot.  
-LaTeX is the assembly of document composing.  
+LaTeX is the king of markup languages.
+Theoretically, it is even turing-compatible thanks to its `if` statements and whatnot.
+LaTeX is the assembly of document composing.
 LaTeX is the language of the gods.
 
-One example. This latex-written formula:
+As an example, this latex-written math formula:
 
 ```tex
-s_N = \sqrt{\frac{1}{N} \sum_{i=1}^N \left(x_i - \bar{x}\right)^2}.
+\[s_N = \sqrt{\frac{1}{N} \sum_{i=1}^N \left(x_i - \bar{x}\right)^2}\]
 ```
 
 becomes
 
-![standard deviation](images/standard_deviation.png)
+![standard deviation](images/standard_deviation_2.png)
 
 You can't really beat that.
 
 We will need LaTeX.
-There's no way around that if we want to brag in the classroom and impress… no one actually.
+It is necessary if we want to brag in the classroom and impress… no one actually.
 No one will care. But let's do it anyway.
 
 ### Installing LaTeX, or how to download way too heavy packages
@@ -83,8 +84,8 @@ Chances are,
 those command won't work and you'll end up searching the internet like a lost soul,
 deseperate for a way to understand how any of this is supposed to work.
 As a rule of thumb, install anything that ends with `ex`, be it `pdflatex` or `xelatex` or `texlive` and so on.
-You should get around 5 GB of packages to install.  
-Yes.  
+You should get around 5 GB of packages to install.
+Yes.
 I told you we're in the freak zone.
 
 # What pandoc does is black magic
@@ -95,7 +96,7 @@ Copy-pasting is for the weak.
 
 ## Write in markdown
 
-Start a new project, shoot a markdown-written readme.
+Start a new project, create a markdown README.
 
     mkdir my_awesome_pdf_project
     cd my_awesome_pdf_project
@@ -111,12 +112,11 @@ This simple readme shall become a PDF, or my name is not
 
 And then customize it with your name:
 
-    echo "$USER." >> README.md
+    echo " $USER." >> README.md
 
-## Get started with pandoc
+## Getting started with pandoc
 
-To gain a good understanding of how pandoc works, let's convert this markdown to HTML.
-This will help understand how pandoc works.
+To help us understand how pandoc works, let's convert this markdown to HTML first.
 Everyone knows some HTML, even my 4 year-old nephew knows some HTML. You won't have any excuse.
 
 We will:
@@ -126,7 +126,7 @@ We will:
 
 Type after me:
 
-    pandoc README.md --output README.html
+    pandoc README.md --output=README.html
 
 Then open the html file
 
@@ -144,38 +144,45 @@ What happened is,
 pandoc went through `README.md`,
 converted markdown markup into HTML markup. `#` became `<h1>`, etc., and _voilà_!
 
-If you want a complete HTML page with a `<head>` and some default CSS, you can do:
+Let's make this web page a bit more complete (metadata in a `<head>`)
+and more beautiful (some default CSS), you can add `--standalone` to the previous command:
 
-    pandoc README.md --output README.html --standalone
+    pandoc README.md --output=README.html --standalone
 
-That's pretty neat, but how about actual PDFs?
+Have a look at the generated `README.html`, both at the raw text and how it renders in the browser.
+It all looks pretty reasonable. This happened thanks to a *template*. More on it in a bit.
+
+But how about actual PDFs?
 
 ## How pandoc converts markdown to PDF
 
 _"I see were you're going, Emmanuel. I just need to type_
 
-    pandoc README.md -o README.pdf
+    pandoc README.md --output=README.pdf
 
 _and I will have my PDF"_.
 
-Well, yes, but also, no.  
-You may succeed at first and be joyful.  
-And you may just as well witness your enthusiasm crash splendidly, like a wave on the solid rock of reality.
-
-If you think this whole markdown-to-html stuff was easy and you wish for some more serious headache,
-you're about to be served.
+Well, yes, but also, no.
+You may succeed at first and be joyful.
+And you may just as well witness your enthusiasm crash splendidly,
+like a wave on the solid rock of reality.
 
 Let's go slowly about it.
 I have gained this knowledge with sweat and tears, it _must_ be passed on.
 If you want to do it the easy way, you have to understand how it is done the hard way.
 
-### From markdown to LaTeX
+We need to break down the desired processe, Markdown to PDF, into two steps:
+
+1. Markdown to LaTeX
+2. LaTeX to PDF
+
+### 1. From Markdown to LaTeX
 
 Please type:
 
-    pandoc README.md -o README.tex
+    pandoc README.md --output=README.tex
 
-and have a look at `README.tex` that looks like this:
+and have a look at `README.tex`. It should look like this:
 
 ```latex
 \hypertarget{my-awesome-pdf-project}
@@ -185,25 +192,27 @@ This simple readme shall become a PDF, or my name is not emmanuel.
 
 This is what LaTeX markup looks like. A bit verbose, but it looks serious.
 However, if you are even remotely familiar with LaTeX, you'll notice some important markup is missing,
-like the very important `\documentclass` line that basically says:
-"This document is a book / a memoire / an article, please typeset it accordingly".
+like the very important `\documentclass` statement that says:
+*"This document is a book / a memoire / an article, please typeset it accordingly".*
 
-If you're clever enough, you'll have the intuition of typing instead:
+If you're clever enough, you will draw a parallel with the previous markdown-to-html workflow
+and do this:
 
-    pandoc README.md -o README.tex --standalone
+    pandoc README.md --output=README.tex --standalone
 
 And boom ! Your `README.tex` looks a whole lot different now,
 with a `\documentClass{article}` and a lot of `\usepackage` statements and so on.
 That will make a neat PDF later on.
 
+
 ### Pandoc uses templates
 
 What happened here? Well, the mission of pandoc is to convert from one markup to another.
-A markdown's `*word*` becomes an HTML `<em>word</em>` becomes a TeX `\emph{word}`.
+A markdown's `*word*` becomes an HTML `<em>word</em>` or a TeX `\emph{word}`.
 Pretty straightforward.
 
 But when dealing with complex document formats like HTML or LaTeX,
-we need a bunch of lines that say `<DOCTYPE html>` or `\documentClass{article}`,
+we need a bunch of boilerplate lines that say `<DOCTYPE html>` or `\documentClass{article}`,
 and give precisions about the fonts used, the CSS or JavaScript files attached (in case of HTML)
 or the font size, the page format, the indentation of paragraphs (in case of LaTeX).
 So pandoc has this `--standalone` flag that summons default values.
@@ -211,25 +220,26 @@ In the pandoc world, these defaults are stored in _templates_.
 
 Have a look at the HTML default template by doing:
 
-    pandoc -D html
+    pandoc --print-default-template=html
 
 You should recognize a lot of things.
 Head, meta, style, body… within some weird dollar-sign-surrounded if statements.
-This is pandoc's own way of generating boilerplate HTML headers.
+This is pandoc's template syntax.
 
 Same if you do:
 
-    pandoc -D latex
+    pandoc --print-default-template=latex
 
-You will get a much more frightening blurb of interwoven LaTeX and pandoc-specific syntax.
-Please know that this exists, and that it is used when converting markdown to LaTeX with the `--standalone` flag.
+You will get a frightening blurb of interwoven LaTeX and pandoc's template syntax.
+No need to read all this!
+Only know that this exists, and that it is used when converting markdown to LaTeX with the `--standalone` flag.
 Please type this command if you haven't yet:
 
-    pandoc README.md -o README.tex --standalone
+    pandoc README.md --output=README.tex --standalone
 
 and have a longer, curious look at the generated `README.tex`.
 
-### From LaTeX to PDF
+### 2. From LaTeX to PDF
 
 From here on I'm not a specialist.
 The world of LaTeX is weird and intricate, full of weird and intricate history,
@@ -250,18 +260,23 @@ Look it up. Admire it. Be proud of yourself.
 
 ### To sum up what pandoc does
 
-When you type `pandoc README.md -o README.pdf`, pandoc does those things:
+Type and enjoy the shortcut:
 
-1. Convert the markdown markup to LaTeX markup
+    pandoc README.md --ouptut=README.pdf
+
+Pandoc does those things:
+
+1. Convert the Markdown markup to LaTeX markup
 2. Summon a default template to create LaTeX-specific statements like `\documentClass`
 3. Merge everything in a neat `.tex` document
 4. Invoke a PDF engine necromant,
    to raise the `.tex` file from the dead realm of text
    onto the battlefield of our paper-dominated world.
 
-# Make it easy please
+# Make it easy please!
 
-I have told you what I have learned. And for a while, what I have done was this:
+I have told you what I have learned as a lone apprentice.
+For a while, what I have done was this:
 
 1. Write in markdown
 2. Store the default pandoc template within a `template.tex` file
@@ -270,26 +285,19 @@ I have told you what I have learned. And for a while, what I have done was this:
 
 This was great for learning purposes, but I now deserve simplicity, and so do you, dear reader.
 
+TODO: introduce variables: eisvogel links
+
 Let us discover [**_Eisvogel_**](https://github.com/Wandmalfarbe/pandoc-latex-template).
 It boils down to _replacing the default template used by pandoc when creating `.tex` files_.
 
 ## Step by step
 
-Create another new project folder called `use_eisvogel`.
-
-    mkdir use_eisvogel
-    cd use_eisvogel
-
-Copy-paste [the eisvogel.tex template](https://github.com/Wandmalfarbe/pandoc-latex-template/blob/master/eisvogel.tex)
-from the official repository into you project folder.
-
-    wget https://raw.githubusercontent.com/Wandmalfarbe/pandoc-latex-template/master/eisvogel.tex
-
-(or with curl if you prefer)
-
-    curl https://raw.githubusercontent.com/Wandmalfarbe/pandoc-latex-template/master/eisvogel.tex > eisvogel.tex
-
-Create a `document.md`, in which you will write:
+- Go to the [Eisvogel release page](https://github.com/Wandmalfarbe/pandoc-latex-template/releases),
+- Find the latest version
+- Pick your favourite archive format (`Eisvogel.zip` works great)
+- Open the archive
+- copy the file `eisvogel.latex` into our demo directory `my_awesome_pdf_project`
+- Leave `README.md` as it is, but create a new `document.md`, in which you will write:
 
 ````markdown
 ---
@@ -334,9 +342,9 @@ Write in it:
 #!/usr/bin/env bash
 
 pandoc document.md \
-    -o document.pdf \
-    --template eisvogel.tex \
-    --listings
+    --output=document.pdf \
+    --template=eisvogel.latex \
+    --syntax-highlighting=idiomatic
 ```
 
 Execute the script (make sure you made it executable):
@@ -350,6 +358,6 @@ If all went smooth, you should have a nice `document.pdf`.
 The [Eisvogel repository](https://github.com/Wandmalfarbe/pandoc-latex-template)
 is full of examples and of easy-to-use variables to play around.
 
-You're on your own now.  
-Coding is hard, do only what you enjoy.  
+You're on your own now.
+Coding is hard, do only what you enjoy.
 Be kind to yourself.
