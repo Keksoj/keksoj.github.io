@@ -393,5 +393,5 @@ with additional features:
 -   a `Message` module with serializable `Request` and `Response` structs. The Response has a status that is either `Ok`, `Error` or `Processing`
 -   a client loop that continues reading the stream as long as responses come with a `Processing` status, to stops only at `Ok` or `Error`
 
-All this happened thanks to my employer, [Clever Cloud](https://clever-cloud.com/),
+All this happened thanks to my employer, [Clever Cloud]({{% param "clever_cloud_url"%}}),
 who allows me to learn my job in the best possible conditions. Much gratitude.

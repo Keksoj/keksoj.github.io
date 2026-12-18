@@ -285,14 +285,13 @@ For a while, what I have done was this:
 
 This was great for learning purposes, but I now deserve simplicity, and so do you, dear reader.
 
-TODO: introduce variables: eisvogel links
 
-Let us discover [**_Eisvogel_**](https://github.com/Wandmalfarbe/pandoc-latex-template).
+Let us discover [**_Eisvogel_**]({{% param "eisvogel_repository_url" %}}).
 It boils down to _replacing the default template used by pandoc when creating `.tex` files_.
 
 ## Step by step
 
-- Go to the [Eisvogel release page](https://github.com/Wandmalfarbe/pandoc-latex-template/releases),
+- Go to the [Eisvogel release page]({{% param "eisvogel_releases_url" %}}),
 - Find the latest version
 - Pick your favourite archive format (`Eisvogel.zip` works great)
 - Open the archive
@@ -355,7 +354,7 @@ If all went smooth, you should have a nice `document.pdf`.
 
 ## Go on your own journey
 
-The [Eisvogel repository](https://github.com/Wandmalfarbe/pandoc-latex-template)
+The [Eisvogel repository]({{% param "eisvogel_repository_url" %}})
 is full of examples and of easy-to-use variables to play around.
 
 You're on your own now.

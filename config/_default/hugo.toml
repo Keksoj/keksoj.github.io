@@ -67,3 +67,8 @@ enableEmoji = true
       name = 'fragmentrefs'
       type = 'fragments'
       weight = 10
+
+[params]
+clever_cloud_url = "https://www.clever.cloud"
+eisvogel_repository_url="https://github.com/Wandmalfarbe/pandoc-latex-template"
+eisvogel_releases_url="https://github.com/Wandmalfarbe/pandoc-latex-template/releases"
